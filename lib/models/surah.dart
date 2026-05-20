@@ -1,4 +1,6 @@
 class Surah {
+
+  // property
   final int nomor;
   final String nama;
   final String namaLatin;
@@ -8,6 +10,8 @@ class Surah {
   final String deskripsi;
   final Map<String, String> audioFull;
 
+
+  // initialize
   Surah({
     required this.nomor,
     required this.nama,
@@ -19,22 +23,21 @@ class Surah {
     required this.audioFull,
   });
 
-  factory Surah.fromJson(Map<String, dynamic> json) {
+    factory Surah.fromJson(Map<String, dynamic> json) {
     return Surah(
-      nomor: json['nomor'],
-      nama: json['nama'],
-      namaLatin: json['namaLatin'],
-      jumlahAyat: json['jumlahAyat'],
-      tempatTurun: json['tempatTurun'],
-      arti: json['arti'],
-      deskripsi: json['deskripsi'],
-      audioFull: 
-          (json['audioFull'] as Map<String, dynamic>?)?.map(
-            (key, value) => MapEntry(key, value as String),
-          ) ?? 
-          {},
-    );  
+      nomor: json['nomor'] as int? ?? 0,
+      nama: json['nama'] as String? ?? '',
+      namaLatin: json['namaLatin'] as String? ?? '',
+      jumlahAyat: json['jumlahAyat'] as int? ?? 0,
+      tempatTurun: json['tempatTurun'] as String? ?? '',
+      arti: json['arti'] as String? ?? '',
+      deskripsi: json['deskripsi'] as String? ?? '',
+      audioFull: (json['audioFull'] as Map<String, dynamic>?)?.map(
+        (key, value) => MapEntry(key, value.toString()),
+      )?.cast<String, String>() ?? {},
+    );
   }
+
   Map<String, dynamic> toJson() {
     return {
       'nomor': nomor,
@@ -47,4 +50,5 @@ class Surah {
       'audioFull': audioFull,
     };
   }
+  
 }
